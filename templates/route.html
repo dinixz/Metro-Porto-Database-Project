@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}{{ route.route_long_name }} {% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <h2>Route info</h2>
+  <p>
+    <b>RouteId: </b> 
+    <h1 style="color:#{{route.route_color}};">{{ route.route_id }}</h1> 
+  </p>
+  <p>
+    <b>Short Name: </b>{{ route.route_short_name }}
+  </p>
+  <p>
+    <b>Long Name: </b>{{ route.route_long_name }}
+  </p>
+  <p>
+    <b>Route type: </b>{{ route.route_type }} 
+  </p>
+  <p>
+    <b>Route color: </b><a href="https://www.computerhope.com/cgi-bin/htmlcolor.pl?c={{ route.route_color }}">{{ route.route_color }}</a>
+  </p>
+{% endblock %}
+

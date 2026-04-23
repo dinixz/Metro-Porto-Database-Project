@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Stops{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <table> 
+  <tr>
+    <th><b>Short Name</b></th>
+    <th><b>Type</b></th>
+   </tr>
+   
+  {% for route in routes %}
+    <tr>
+      <td><a href="/routes/{{ route.route_id }}">{{ route.route_short_name }}</a></td>
+      <td>{{ route.route_type }}</td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endblock %}

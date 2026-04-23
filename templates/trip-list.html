@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Trips{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <table> 
+  <tr>
+    <th><b>FareId</b></th>
+    <th><b>Zona inicial</b></th>
+    <th><b>Zona Final</b></th>
+    <th><b>Preço</b></th>
+   </tr>
+   
+  {% for trip in trips %}
+    <tr>
+      <td><a href="/tickets/{{ trip.fare_id }}">{{ trip.fare_id }}</a></td>
+      <td><a href="/zones/{{ trip.zonai }}">{{ trip.zonai }}</a></td>
+      <td><a href="/zones/{{ trip.zonaf }}">{{ trip.zonaf }}</a></td>
+      <td>{{ trip.price }} {{ trip.currency_type }}</td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endblock %}

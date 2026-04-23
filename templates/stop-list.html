@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Stops{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <table> 
+  <tr>
+    <th><b>Stop Id</b></th>
+    <th><b>Name</b></th>
+    <th><b>Zone</b></th>
+   </tr>
+   
+  {% for stop in stops %}
+    <tr>
+      <td><a href="/stops/{{ stop.stop_id }}">{{ stop.stop_id }}</a></td>
+      <td>{{ stop.stop_name }}</td>
+      <td>{{ stop.zone_id }}</td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endblock %}

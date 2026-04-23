@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Search results for '{{ search.expr }}' {% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <p><ul>
+    {% for m in routes %}      
+      <li><a href="/routes/{{ m.route_id }}">{{ m.route_long_name }}</a></li>
+    {% endfor %}
+    </ul>
+  </p>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %} Ticket for trip from {{stopi.stop_name}} to {{stopf.stop_name}} {% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <table> 
+  <tr>
+    <th><b>Fare Id</b></th>
+    <th><b>Price</b></th>
+    <th><b>Route</b></th>
+   </tr>
+   
+  {% for trip in trips %}
+    <tr>
+      <td><a href="/tickets/{{ trip.fare_id }}">{{trip.fare_id }}</a></td>
+      <td>{{trip.price}} {{trip.currency_type}} </td>
+      <td>{{trip.route_id}} </td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endblock %}

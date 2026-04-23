@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}{{ zone.zone_id }} {% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <h2>Zone info</h2>
+  <p>
+    <b>ZoneId: </b>{{ zone.zone_id }}
+  </p>
+  <p>
+    <b>Concelho: </b>{{ zone.concelho }}
+  </p>
+  <p>
+    <b>Stops: </b><ul>
+    {% for m  in stops %}      
+      <li><a href="/stops/{{ m.stop_id }}">{{ m.stop_name }}</a></li>
+    {% endfor %}
+    </ul>
+  </p>
+{% endblock %}

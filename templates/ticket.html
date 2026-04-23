@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}{{ ticket.fare_id }} {% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <h2>Ticket info</h2>
+  <p>
+    <b>FareId: </b>{{ ticket.fare_id }}
+  </p>
+  <p>
+    <b>Price: </b>{{ ticket.price }} {{ ticket.currency_type }}
+  </p>
+{% endblock %}

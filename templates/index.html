@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}MetroPorto database {% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+<h2>About</h2>
+<p>This web application illustrates the use of the MovieStream
+database. The application is built using 
+<a href="https://pymysql.readthedocs.io/">PyMySQL</a>,
+<a href="https://flask.palletsprojects.com">Flask</a>, and
+<a href="https://jinja.palletsprojects.com">Jinja</a>.
+</p>
+
+<h2>Some database statistics</h2>
+<table>
+<tr>
+  <th>Items</th>
+  <th>Count</th>
+</tr>
+<tr>
+  <td>Stops</td>
+  <td>{{ stats.stops }}</td>
+</tr>
+<tr>
+  <td>Zones</td>
+  <td>{{ stats.zones }}</td>
+</tr>
+<tr>
+  <td>Tickets</td>
+  <td>{{ stats.tickets }}</td>
+</tr>
+</table>
+
+
+<h2>Sample functionality</h2>
+
+<h3>Stops</h3>
+<p>
+   <a href="/stops">List all</a>
+</p>
+<p>Get stop info:
+<form name="mid" action="javascript:window.open('/stops/'+document.forms['mid'].elements['id'].value,'_self')">
+   Stop Id:<input value="1" name="id" type="number" min="1"/><input type="submit" value="get"/>
+</form>
+</p>
+  
+<p>Search by name:
+<form name="msearch" action="javascript:window.open('/stops/search/'+document.forms['msearch'].elements['expr'].value,'_self')">
+  <input name="expr" id="expr" value="Trindade" required/>
+  <input type="submit" value="search"/>
+</form>
+</p>
+
+<h3>Zones</h3>
+<p>
+   <a href="/zones">List all</a>
+</p>
+  
+<p>Search by zone:
+  <form name="asearch" action="javascript:window.open('/zones/search/'+document.forms['asearch'].elements['expr'].value,'_self')">
+    <input name="expr" id="expr" value="PRT" required/>
+    <input type="submit" value="search"/>
+  </form>
+</p>
+
+<h3>Tickets</h3>
+<p>
+   <a href="/tickets">List all</a>
+</p>
+
+<p>Get ticket info:
+<form name="gid" action="javascript:window.open('/tickets/'+document.forms['gid'].elements['id'].value,'_self')">
+   Ticket Id:<input value="Z2" name="id" type="expr" min="1"/><input type="submit" value="get"/>
+</form>
+</p>
+
+<h3>Routes</h3>
+<p>
+  <a href="/routes">List all</a>
+</p>
+
+<p>Get route info:
+  <form name="tr" action="javascript:window.open('/routes/'+document.forms['tr'].elements['id'].value,'_self')">
+     Route Id:<input value="F" name="id" type="expr" min="1"/><input type="submit" value="get"/>
+  </form>
+  </p>
+
+<p>Search by name:
+<form name="rsearch" action="javascript:window.open('/routes/search/'+document.forms['rsearch'].elements['expr'].value,'_self')">
+  <input name="expr" id="expr" value="Linha" required/>
+  <input type="submit" value="search"/>
+</form>
+</p>
+
+<h3>Trips</h3>
+<p>
+  <a href="/trips">List all</a>
+</p>
+
+<p>Get trip info:
+  <form name="tid" action="javascript:window.open('/trips/search/'+document.forms['tid'].elements['idi'].value+'/to/'+document.forms['tid'].elements['idf'].value,'_self')">
+     Start Stop Id:<input value="1" name="idi" type="int" min="1"/> 
+     End Stop Id:<input value="44" name="idf" type="int" min="1"/> <input type="submit" value="get"/>
+  </form>
+  </p>
+
+
+
+{% endblock %}

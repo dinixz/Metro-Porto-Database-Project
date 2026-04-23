@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Tickets{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <table> 
+  <tr>
+    <th><b>FareId</b></th>
+    <th><b>Price</b></th>
+  </tr>
+  {% for g in tickets %}
+    <tr>
+      <td><a href="/tickets/{{ g.fare_id }}">{{ g.fare_id }}</a></td>
+      <td>{{g.price}} {{g.currency_type}}</td>
+    </tr>
+  {% endfor %}
+  </table>
+{% endblock %}

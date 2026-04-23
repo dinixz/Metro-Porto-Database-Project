@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}{{ stop.stop_name }} {% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <h2>Stop info</h2>
+  <p>
+    <b>StopId: </b>{{ stop.stop_id }}
+  </p>
+  <p>
+    <b>Name: </b><a href="http://www.google.com/maps/place/{{ stop.stop_lat }},{{ stop.stop_lon }}">{{ stop.stop_name }}</a>
+  </p>
+  <p>
+    <b>Latitude: </b>{{ stop.stop_lat }}
+  </p>
+  <p>
+    <b>Longitude: </b>{{ stop.stop_lon }} 
+  </p>
+  <p>
+    <b>Concelho: </b>{{ stop.concelho }}
+  </p>
+  <p>
+    <b>Zone: </b><a href="/zones/{{ stop.zone_id }}">{{ stop.zone_id }}</a>
+  </p>
+{% endblock %}
